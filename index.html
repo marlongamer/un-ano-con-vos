@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un año con vos ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:linear-gradient(180deg,#ff9a9e,#fad0c4);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+padding:40px 20px;
+}
+
+h1{
+font-family:'Great Vibes', cursive;
+font-size:64px;
+letter-spacing:3px;
+}
+
+button{
+background:white;
+color:#ff4d6d;
+border:none;
+padding:12px 20px;
+font-size:16px;
+border-radius:25px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+.carta{
+max-width:700px;
+margin:40px auto;
+line-height:1.8;
+font-size:28px;
+font-family:'sans-serifDancing Script', cursive;
+letter-spacing:0.5px;
+background:rgba(255,255,255,0.2);
+padding:25px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:left;
+}
+.container-carta{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%) scale(0);
+z-index:10;
+transition:0.6s ease;
+}
+.container-carta.abrir{
+transform:translate(-50%, -50%) scale(1);
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:40px;
+}
+
+.foto img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.foto img:hover{
+transform:scale(1.05);
+}
+
+#modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+#modal img{
+max-width:90%;
+max-height:90%;
+border-radius:15px;
+}
+
+.coracao{
+position:fixed;
+top:-10px;
+font-size:20px;
+opacity:0.8;
+animation:cair 6s linear forwards;
+}
+
+@keyframes cair{
+
+0%{
+transform:translateY(-10px) scale(0.8);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(110vh) scale(1.2);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- player invisível da música -->
+
+
+<h1>Un año con vos ❤️</h1>
+
+<h2>Nuestra canción</h2>
+
+<div class="carta">
+
+<p>A veces pienso en cómo empezó todo.</p>
+
+<p>
+Un día normal, una conversación cualquiera…
+y de repente apareciste vos.
+</p>
+
+<button onclick="toggleCarta()" id="botaoCarta">
+Abrir una carta 💌
+</button>
+
+<p id="mensaje" class="hidden">
+
+QUIÉN ERES TU PARA MI?<br><br>
+
+Cuando pienso en ti, no solo pienso en la persona que amo,
+sino en todo lo que significas en mi vida.<br><br>
+
+Eres mi mejor amigo, el confidente con quien puedo compartir
+mis pensamientos más sinceros y mis sueños más grandes.<br><br>
+
+Gracias por este año conmigo.
+Por cada risa, cada abrazo y cada momento simple.<br><br>
+
+Si el tiempo sigue pasando así…
+quiero seguir viendo atardeceres con vos. 🌅❤️
+
+</p>
+
+</div>
+</div>
+
+<div class="galeria">
+
+<div class="foto">
+<img src="https://i.imgur.com/N844u4j.jpeg">
+<p>el día que acepté ser tu novia</p>
+</div>
+
+<div class="foto">
+<img src="https://i.imgur.com/ilIIabb.jpeg">
+<p>nuestro primer viaje</p>
+</div>
+
+<div class="foto">
+<img src="https://i.imgur.com/0X1vkf2.jpeg">
+<p>un recuerdo que me gusta</p>
+</div>
+
+</div>
+
+<div id="modal" onclick="fecharModal()">
+<img id="imagemModal">
+</div>
+
+<script>
+
+const imagens = document.querySelectorAll(".foto img");
+
+imagens.forEach(img => {
+img.addEventListener("click", () => {
+document.getElementById("modal").style.display = "flex";
+document.getElementById("imagemModal").src = img.src;
+});
+});
+
+function fecharModal(){
+document.getElementById("modal").style.display = "none";
+}
+
+const musica = document.getElementById("musica");
+let volumeInterval;
+
+/* ===== FADE IN ===== */
+function fadeIn(){
+
+clearInterval(volumeInterval);
+
+musica.volume = 0;
+musica.play();
+
+volumeInterval = setInterval(() => {
+if(musica.volume < 0.95){
+musica.volume += 0.05;
+}else{
+clearInterval(volumeInterval);
+}
+}, 120);
+
+}
+
+/* ===== FADE OUT ===== */
+function fadeOut(){
+
+clearInterval(volumeInterval);
+
+volumeInterval = setInterval(() => {
+if(musica.volume > 0.05){
+musica.volume -= 0.05;
+}else{
+musica.pause();
+musica.currentTime = 0;
+clearInterval(volumeInterval);
+}
+}, 120);
+
+}
+
+/* ===== ABRIR / FECHAR CARTA ===== */
+function toggleCarta(){
+
+const carta = document.getElementById("mensaje");
+const botao = document.getElementById("botaoCarta");
+
+if(carta.classList.contains("hidden")){
+
+carta.classList.remove("hidden");
+botao.innerHTML = "Fechar carta 💌";
+fadeIn();
+
+}else{
+
+carta.classList.add("hidden");
+botao.innerHTML = "Abrir una carta 💌";
+fadeOut();
+
+}
+
+}
+
+/* ===== CORAÇÕES ===== */
+function criarCoracao(){
+
+const coracao = document.createElement("div");
+coracao.classList.add("coracao");
+coracao.innerHTML = "❤️";
+
+coracao.style.left = Math.random()*100 + "vw";
+coracao.style.animationDuration = (Math.random()*3+3) + "s";
+
+document.body.appendChild(coracao);
+
+setTimeout(()=>{ coracao.remove(); },6000);
+
+}
+
+setInterval(criarCoracao,400);
+
+</script>
+
+</body>
+</html>
